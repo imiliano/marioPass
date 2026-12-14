@@ -11,9 +11,9 @@ Puedes almacenar hasta 9 contraseñas por personaje y tienes 9 personajes totale
 1. Clona el repositorio:
    git clone https://github.com/imiliano/marioPass.git
 
-Abre Chrome y entra en chrome://extensions
-Activa el interruptor Developer mode (esquina superior derecha)
-Haz clic en Load unpacked
-Selecciona la carpeta que contiene manifest.json (no la carpeta padre)
-La extensión aparecerá en la lista con su nombre, icono y versión.
-Refresca la pagina.
+2. Abre Chrome y entra en chrome://extensions
+3. Activa el interruptor Developer mode (esquina superior derecha)
+4. Haz clic en Load unpacked
+5. Selecciona la carpeta que contiene manifest.json (no la carpeta padre)
+6. La extensión aparecerá en la lista con su nombre, icono y versión.
+7. Refresca la pagina.
