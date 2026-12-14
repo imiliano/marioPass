@@ -1,8 +1,6 @@
 # MarioPass
-
 Extensión de navegador para la gestión de contraseñas.
 
-<img width="757" height="566" alt="marioPass" src="https://github.com/user-attachments/assets/c80f38e1-9b52-47fe-a88a-354121508883" />
 
 ## Características
 
@@ -38,7 +36,7 @@ Usa AES-256-GCM con la clave derivada de la contraseña mediante PBKDF2 con 600.
 El archivo solo guarda los parámetros de cifrado y los datos cifrados, nada en claro.
 Con una contraseña de 24 caracteres aleatorios, el punto débil deja de ser la contraseña y pasa a ser dónde la guardas.
 
-## Instalación (modo desarrollador)
+## Instalación
 
 1. Clona el repositorio:
    git clone https://github.com/imiliano/marioPass.git
@@ -47,5 +45,8 @@ Con una contraseña de 24 caracteres aleatorios, el punto débil deja de ser la 
 3. Activa el interruptor Developer mode (esquina superior derecha)
 4. Haz clic en Load unpacked
 5. Selecciona la carpeta que contiene manifest.json (no la carpeta padre)
+
+<img width="757" height="566" alt="marioPass" src="https://github.com/user-attachments/assets/c80f38e1-9b52-47fe-a88a-354121508883" />
+
 6. La extensión aparecerá en la lista con su nombre, icono y versión.
 7. Refresca la pagina.
