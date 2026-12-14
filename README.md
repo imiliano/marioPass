@@ -9,7 +9,7 @@ Puedes almacenar hasta 9 contraseñas por personaje y tienes 9 personajes totale
 ## Instalación (modo desarrollador)
 
 1. Clona el repositorio:
-   git clone https://github.com/tu-usuario/marioPass.git
+   git clone https://github.com/imiliano/marioPass.git
 
 Abre Chrome y entra en chrome://extensions
 Activa el interruptor Developer mode (esquina superior derecha)
