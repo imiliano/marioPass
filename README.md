@@ -45,8 +45,7 @@ Con una contraseña de 24 caracteres aleatorios, el punto débil deja de ser la 
 3. Activa el interruptor Developer mode (esquina superior derecha)
 4. Haz clic en Load unpacked
 5. Selecciona la carpeta que contiene manifest.json (no la carpeta padre)
-
-<img width="757" height="566" alt="marioPass" src="https://github.com/user-attachments/assets/c80f38e1-9b52-47fe-a88a-354121508883" />
-
 6. La extensión aparecerá en la lista con su nombre, icono y versión.
 7. Refresca la pagina.
+
+<img width="757" height="566" alt="marioPass" src="https://github.com/user-attachments/assets/c80f38e1-9b52-47fe-a88a-354121508883" />
