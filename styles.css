@@ -1,0 +1,395 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+
+body {
+  width: 540px;
+  background-color: #111;
+  color: #fff;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  border: 4px solid #000;
+}
+
+/* HUD / Portada */
+.hud {
+  background-color: #000;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #fff;
+  font-size: 12px;
+}
+
+.user-badge .label, .stat-box .label {
+  display: block;
+  color: #f8d878;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.stats {
+  display: flex;
+  gap: 16px;
+  text-align: right;
+}
+
+.value {
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Escenario Principal */
+.world {
+  position: relative;
+  height: 290px;
+  background-color: #5c94fc; /* Azul cielo clásico */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Tooltip al hacer Hover */
+.tooltip {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 2px solid #f8d878;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Contenedor de Ladrillos */
+.bricks-row {
+  margin-top: 65px;
+  padding: 0 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  align-items: center;
+  height: 70px;
+}
+
+.bricks-row::-webkit-scrollbar {
+  height: 6px;
+}
+.bricks-row::-webkit-scrollbar-thumb {
+  background: #c84c0c;
+}
+
+/* Ladrillo / Bloque */
+.brick {
+  min-width: 44px;
+  height: 44px;
+  background-color: #e45c10;
+  border: 3px solid #000;
+  box-shadow: inset 3px 3px 0px #fca044, inset -3px -3px 0px #9c2800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fce4a0;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s;
+}
+
+/* Número de bloque (tecla 1-9) */
+.brick::after {
+  content: attr(data-num);
+  position: absolute;
+  top: 0;
+  left: 2px;
+  font-size: 9px;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.brick:hover {
+  background-color: #fca044;
+  color: #000;
+}
+
+/* Animación de golpe de ladrillo */
+.brick.hit {
+  animation: brickBump 0.25s ease-out;
+}
+
+@keyframes brickBump {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+  100% { transform: translateY(0); }
+}
+
+/* Personaje Mario (imagen mario.png, movido por JS) */
+.mario {
+  position: absolute;
+  bottom: 36px;
+  left: 40px;
+  height: 40px;
+  width: auto;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mario.flip {
+  transform: scaleX(-1);
+}
+
+/* Suelo */
+.ground {
+  height: 36px;
+  width: 100%;
+  background-color: #c84c0c;
+  border-top: 4px solid #000;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 24px,
+    #000 24px,
+    #000 27px
+  );
+}
+
+/* Panel Inferior de Creación */
+.controls {
+  background-color: #222;
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  border-top: 3px solid #000;
+}
+
+input {
+  user-select: text;
+  background-color: #fff;
+  border: 2px solid #000;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #000;
+  outline: none;
+  flex: 1;
+}
+
+input:focus {
+  background-color: #fff8dc;
+}
+
+.btn-retro {
+  border: 2px solid #000;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.btn-retro:active {
+  transform: translateY(2px);
+}
+
+.btn-retro:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-retro:disabled:active {
+  transform: none;
+}
+
+.btn-green { background-color: #00a800; }
+.btn-blue { background-color: #0058f8; }
+.btn-red { background-color: #e40000; }
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.modal-content {
+  background-color: #222;
+  border: 4px solid #fff;
+  width: 360px;
+  padding: 14px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #555;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  color: #f8d878;
+  font-weight: bold;
+}
+
+.btn-close {
+  background: #e40000;
+  color: #fff;
+  border: 2px solid #000;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-body label {
+  font-size: 11px;
+  color: #ccc;
+}
+
+.status-msg {
+  font-size: 10px;
+  color: #58d854;
+  margin-top: 4px;
+}
+
+.modal-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.help-text {
+  color: #f8d878;
+  font-size: 10px;
+  text-align: center;
+  padding: 5px;
+}
+
+.user-screen, .game-screen {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-screen .help-text {
+  background-color: #000;
+}
+
+.footer-bar {
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+}
+
+.footer-bar .help-text {
+  flex: 1;
+  text-align: left;
+  padding: 2px;
+}
+
+.btn-small {
+  font-size: 10px;
+  padding: 3px 6px;
+}
+
+/* Selección de usuario */
+.user-grid {
+  background-color: #5c94fc;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.user-tile {
+  position: relative;
+  height: 92px;
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 3px solid #000;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.user-tile:hover {
+  border-color: #f8d878;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.user-tile.empty {
+  border: 3px dashed #fff;
+  background-color: rgba(255, 255, 255, 0.15);
+  justify-content: center;
+  color: #fff;
+}
+
+.user-tile img {
+  height: 50px;
+  width: auto;
+  max-width: 70px;
+  margin-top: auto;
+}
+
+.user-tile .tile-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  color: #f8d878;
+  font-size: 12px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.warn-msg {
+  font-size: 10px;
+  color: #f8d878;
+}
+
+.status-msg.err {
+  color: #ff6b6b;
+}
+
+#export-password {
+  font-weight: bold;
+  letter-spacing: 1px;
+}

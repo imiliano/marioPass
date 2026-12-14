@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarioPass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-container">
+
+    <!-- Pantalla de selección de usuario -->
+    <section id="user-screen" class="user-screen">
+      <header class="hud">
+        <div class="user-badge">
+          <span class="label">MARIOPASS</span>
+          <span class="value">ELIGE JUGADOR</span>
+        </div>
+        <div class="stats">
+          <div class="stat-box">
+            <span class="label">TECLAS</span>
+            <span class="value">1 - 9</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="user-grid" class="user-grid"></div>
+
+      <div id="create-form" class="controls hidden">
+        <input type="text" id="new-user-name" maxlength="16" placeholder="Nombre del usuario" autocomplete="off">
+        <button id="create-user-btn" class="btn-retro btn-green">Crear</button>
+        <button id="cancel-user-btn" class="btn-retro btn-red">Cancelar</button>
+      </div>
+
+      <div class="footer-bar">
+        <span class="help-text" id="user-help">Pulsa un número (1-9) o haz click · máx. 9 usuarios sin contraseña</span>
+        <button id="import-btn" class="btn-retro btn-blue btn-small">Importar JSON</button>
+      </div>
+      <input type="file" id="import-file" class="hidden" accept=".json,application/json">
+    </section>
+
+    <!-- Pantalla de juego (bloques del usuario) -->
+    <section id="game-screen" class="game-screen hidden">
+      <header class="hud">
+        <div class="user-badge">
+          <span class="label">JUGADOR:</span>
+          <span id="username-display" class="value">Cargando...</span>
+        </div>
+        <div class="stats">
+          <div class="stat-box">
+            <span class="label">BLOQUES (PASSWORDS)</span>
+            <span id="total-count" class="value">0/9</span>
+          </div>
+          <div class="stat-box">
+            <span class="label">ÚLTIMO CAMBIO</span>
+            <span id="last-modified" class="value">Sin registros</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="world" id="game-world">
+        <div id="hover-tooltip" class="tooltip hidden"></div>
+
+        <div class="bricks-row" id="bricks-container">
+          <!-- Los ladrillos se generan dinámicamente desde app.js -->
+        </div>
+
+        <!-- Personaje del usuario (la imagen cambia según el usuario) -->
+        <img id="mario" class="mario" src="sprites/mario.png" alt="Personaje" draggable="false">
+
+        <div class="ground"></div>
+      </main>
+
+      <section class="controls">
+        <input type="text" id="new-program" placeholder="Programa / Web (ej. Gmail)" autocomplete="off">
+        <input type="text" id="new-password" placeholder="Contraseña" autocomplete="off">
+        <button id="add-btn" class="btn-retro btn-green">+ Nuevo Bloque</button>
+      </section>
+
+      <div class="footer-bar">
+        <span class="help-text">← → mover · ESPACIO saltar · 1-9 bloque · ESC volver</span>
+        <button id="switch-user-btn" class="btn-retro btn-blue btn-small">Usuarios</button>
+        <button id="export-btn" class="btn-retro btn-green btn-small">Exportar</button>
+        <button id="delete-user-btn" class="btn-retro btn-red btn-small">Eliminar usuario</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal al Golpear/Romper un Ladrillo (Auto-guardado al editar) -->
+  <div id="password-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>BLOQUE DESBLOQUEADO</span>
+        <button id="close-modal" class="btn-close">X</button>
+      </div>
+      <div class="modal-body">
+        <label>Programa / Servicio:</label>
+        <input type="text" id="edit-program" autocomplete="off">
+
+        <label>Contraseña (Auto-guardado):</label>
+        <input type="text" id="edit-password" autocomplete="off">
+
+        <p id="autosave-status" class="status-msg">Cambios guardados automáticamente en LocalStorage</p>
+      </div>
+      <div class="modal-footer">
+        <button id="copy-btn" class="btn-retro btn-blue">Copiar Pass</button>
+        <button id="delete-btn" class="btn-retro btn-red">Eliminar Bloque</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de exportación (contraseña aleatoria mostrada una sola vez) -->
+  <div id="export-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>EXPORTAR BLOQUES</span>
+        <button id="close-export" class="btn-close">X</button>
+      </div>
+      <div class="modal-body">
+        <label>Contraseña para descifrar el archivo:</label>
+        <input type="text" id="export-password" readonly autocomplete="off">
+        <p class="warn-msg">Cópiala y guárdala ahora. No se volverá a mostrar y, sin ella, el archivo no se puede abrir. Si cierras esta ventana se generará otra distinta.</p>
+        <p id="export-status" class="status-msg"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="export-copy-btn" class="btn-retro btn-blue">Copiar contraseña</button>
+        <button id="export-go-btn" class="btn-retro btn-green" disabled>Exportar JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de importación -->
+  <div id="import-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>IMPORTAR BLOQUES</span>
+        <button id="close-import" class="btn-close">X</button>
+      </div>
+      <div class="modal-body">
+        <p id="import-file-name" class="warn-msg"></p>
+        <label>Contraseña del archivo:</label>
+        <input type="password" id="import-password" autocomplete="off">
+        <p id="import-status" class="status-msg"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="import-go-btn" class="btn-retro btn-green">Importar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

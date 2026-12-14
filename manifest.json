@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "MarioPass - Password Manager",
+  "version": "1.0",
+  "description": "Gestor de contraseñas local estilo juego retro de Mario Bros.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Abrir MarioPass"
+  },
+  "permissions": []
+}
