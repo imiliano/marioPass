@@ -2,6 +2,8 @@
 
 Extensión de navegador para la gestión de contraseñas.
 
+<img width="757" height="566" alt="marioPass" src="https://github.com/user-attachments/assets/c80f38e1-9b52-47fe-a88a-354121508883" />
+
 ## Características
 
 Puedes almacenar hasta 9 contraseñas por personaje/bloque y tienes 9 personajes totales.
